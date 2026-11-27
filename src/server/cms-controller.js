@@ -81,7 +81,7 @@ export async function cmsSavePage(req,res) {
     return res.status(409).json({message:'This page was updated in another session. Reload before editing it again.'});
   }catch(e){return err(res,e);}
 }
-const SETTINGS = ['profile','smtp','appearance','seo','email_templates','forms','popup','css','header','login_auth','site_identity','share_tools','ai_chat'];
+const SETTINGS = ['profile','smtp','appearance','seo','email_templates','forms','popup','css','header','login_auth','site_identity','share_tools','ai_chat','cookies'];
 export async function cmsGetSettings(req,res){
   try{await init();const [rows]=await sql.query('SELECT bucket,content FROM khudii_admin_settings'); const data=Object.fromEntries(rows.map(r=>[r.bucket,parse(r.content,{})]));
     // Owner data is the actual source of SMTP and admin contact used by Khudii email service.
@@ -174,6 +174,7 @@ export async function cmsGetSettings(req,res){
       site_identity: siteIdentityData,
       share_tools: shareToolsData,
       ai_chat: aiChatData,
+      cookies: data.cookies ? { enabled: data.cookies.enabled !== false } : { enabled: true },
     });
   }catch(e){return err(res,e);}
 }
@@ -209,7 +210,7 @@ export async function cmsSaveHeaderSettings(req,res){
   }catch(e){return err(res,e);}
 }
 export async function cmsGetPublicSettings(req,res){
-  try {await init();const [rows]=await sql.query("SELECT bucket,content FROM khudii_admin_settings WHERE bucket IN ('appearance','profile','seo','forms','popup','css','header','site_identity','share_tools','ai_chat','maintenance','login_auth')");
+  try {await init();const [rows]=await sql.query("SELECT bucket,content FROM khudii_admin_settings WHERE bucket IN ('appearance','profile','seo','forms','popup','css','header','site_identity','share_tools','ai_chat','maintenance','login_auth','cookies')");
     const cfg=Object.fromEntries(rows.map(r=>[r.bucket,parse(r.content,{})]));
     const publicForms=Object.fromEntries(Object.entries(cfg.forms||{}).filter(([key])=>['contact','inquiry','donate','volunteer','jobs','story','organization'].includes(key)).map(([key,value])=>[key,{fields:value?.fields||{}}]));
     const socialPairs=[['facebook_url','facebook'],['instagram_url','instagram'],['youtube_url','youtube'],['twitter_url','twitter'],['linkedin_url','linkedin'],['tiktok_url','tiktok'],['whatsapp_url','whatsapp']];
@@ -255,7 +256,10 @@ export async function cmsGetPublicSettings(req,res){
       ga_id: cleanString(cfg.seo?.ga_id || '', 40),
       google_analytics_enabled: cfg.seo?.google_analytics_enabled !== false,
     };
-    return res.json({forms:publicForms,social:socials,navigation:Array.isArray(cfg.appearance?.navigation)?cfg.appearance.navigation:[],logo:logoUrl,favicon:faviconUrl,site_name:siteName,site_identity:cfg.site_identity||{},share_tools:cfg.share_tools||{},primaryColor:/^#[0-9a-f]{6}$/i.test(cfg.appearance?.primary_color)?cfg.appearance.primary_color:'#2563eb',popup:cfg.popup||{},css:cfg.css||{},header,ai_chat:aiChat,maintenance,login_auth:publicLoginAuth,seo:publicSeo});
+    const cookies = {
+      enabled: cfg.cookies?.enabled !== false,
+    };
+    return res.json({forms:publicForms,social:socials,navigation:Array.isArray(cfg.appearance?.navigation)?cfg.appearance.navigation:[],logo:logoUrl,favicon:faviconUrl,site_name:siteName,site_identity:cfg.site_identity||{},share_tools:cfg.share_tools||{},primaryColor:/^#[0-9a-f]{6}$/i.test(cfg.appearance?.primary_color)?cfg.appearance.primary_color:'#2563eb',popup:cfg.popup||{},css:cfg.css||{},header,ai_chat:aiChat,maintenance,login_auth:publicLoginAuth,seo:publicSeo,cookies});
   } catch(e){return err(res,e);}
 }
 export async function cmsSaveSettings(req,res){
@@ -307,6 +311,9 @@ export async function cmsSaveSettings(req,res){
         doc.message=cleanString(doc.message,5000);
         doc.button_text=cleanString(doc.button_text,80);
         doc.image=cleanUrl(doc.image||'');
+      }
+      if(bucket==='cookies'){
+        doc.enabled=doc.enabled!==false;
       }
       if(bucket==='css'){
         const stylesheet=String(doc.stylesheet||'');

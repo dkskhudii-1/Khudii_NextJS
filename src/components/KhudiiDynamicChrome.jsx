@@ -544,6 +544,7 @@ export function DynamicFooter() {
     tiktok_url: 'https://www.tiktok.com/@khudiiofficial',
   });
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [cookiesEnabled, setCookiesEnabled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -611,6 +612,9 @@ export function DynamicFooter() {
       }
       if (s.social) {
         setSocial((prev) => ({ ...prev, ...s.social }));
+      }
+      if (s.cookies) {
+        setCookiesEnabled(s.cookies.enabled !== false);
       }
     });
     return () => {
@@ -769,13 +773,15 @@ export function DynamicFooter() {
               DKS
             </a>
           </p>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('khudii:open-cookie-preferences'))}
-            className="text-xs font-semibold text-blue-200 underline-offset-2 hover:text-white hover:underline cursor-pointer bg-transparent border-0"
-          >
-            Cookie Preferences
-          </button>
+          {cookiesEnabled && (
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('khudii:open-cookie-preferences'))}
+              className="text-xs font-semibold text-blue-200 underline-offset-2 hover:text-white hover:underline cursor-pointer bg-transparent border-0"
+            >
+              Cookie Preferences
+            </button>
+          )}
           </div>
 
           {/* Social Icons with circular badges */}

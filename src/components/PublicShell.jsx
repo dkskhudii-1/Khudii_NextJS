@@ -193,7 +193,7 @@ export default function PublicShell({ children }) {
               <SocialShare shareTools={publicSettings.share_tools} />
             </Suspense>
           ) : null}
-          <ConsentManager />
+          {publicSettings.cookies?.enabled === true && <ConsentManager />}
           <AskKhudiiChat />
       </PublicSeoContext.Provider>
     </GoogleOAuthProvider>
