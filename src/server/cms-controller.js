@@ -299,7 +299,7 @@ export async function cmsSaveSettings(req,res){
         if(doc.ga_id && !/^G-[A-Z0-9]{5,20}$/.test(doc.ga_id))return res.status(422).json({message:'Invalid GA4 measurement ID'});
         if(doc.google_site_verification && !/^[a-zA-Z0-9_-]{6,150}$/.test(doc.google_site_verification))return res.status(422).json({message:'Use the Google verification token only'});
         if(doc.bing_site_verification && !/^[a-zA-Z0-9_-]{6,150}$/.test(doc.bing_site_verification))return res.status(422).json({message:'Use the Bing verification token only'});
-        for(const flag of ['ai_search_crawlers','ai_training_crawlers','cohere_crawler_access']) if(doc[flag]!==undefined && typeof doc[flag]!=='boolean')return res.status(422).json({message:`Invalid ${flag} crawler flag`});
+        for(const flag of ['ai_search_crawlers','ai_training_crawlers','cohere_crawler_access','google_analytics_enabled']) if(doc[flag]!==undefined && typeof doc[flag]!=='boolean')return res.status(422).json({message:`Invalid ${flag} flag`});
         if(doc.additional_disallow_paths!==undefined){
           if(!Array.isArray(doc.additional_disallow_paths)||doc.additional_disallow_paths.length>30||doc.additional_disallow_paths.some(p=>typeof p!=='string'||!/^\/(?!\/)[a-zA-Z0-9_./*~-]{1,150}$/.test(p)))return res.status(422).json({message:'Invalid robots.txt disallow path; use up to 30 internal paths'});
           doc.additional_disallow_paths=[...new Set(doc.additional_disallow_paths)];
