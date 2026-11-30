@@ -165,7 +165,7 @@
 
 // return (
 //     <section ref={sectionRef} className="bg-white pb-6">
-//       <div className="max-w-[1240px] mx-auto px-4">
+//       <div className="max-w-[1280px] mx-auto px-4">
 //         {/* Section Header */}
 //         <div className={`${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
 //           <h2 className="text-2xl sm:text-3xl font-bold text-[#02236e] text-center pt-6 md:pt-8 lg:pt-10">
@@ -246,7 +246,7 @@
 //               />
 //             </div>
 //         {/* CTA Section */}
-//         <div className={`max-w-[1240px] mx-auto px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
+//         <div className={`max-w-[1280px] mx-auto px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
 //           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-4 items-center">
 //             {/* Text Content */}
 //             <div className="max-w-[100%] lg:col-span-1 order-2 lg:order-1">
@@ -491,7 +491,7 @@
 
 // return (
 //     <section ref={sectionRef} className="bg-white pb-6">
-//       <div className="max-w-[1240px] mx-auto px-4">
+//       <div className="max-w-[1280px] mx-auto px-4">
 //         {/* Section Header */}
 //         <div className={`${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
 //           <h2 className="text-2xl sm:text-3xl font-bold text-[#02236e] text-center pt-6 md:pt-8 lg:pt-10">
@@ -543,7 +543,7 @@
 //               />
 //             </div>
 //         {/* CTA Section */}
-//         <div className={`max-w-[1240px] flex items-center justify-center px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
+//         <div className={`max-w-[1280px] flex items-center justify-center px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
 //           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-4 items-center">
 //             {/* Text Content */}
 //             <div className="max-w-[100%] lg:col-span-1 order-2 lg:order-1">
@@ -731,7 +731,7 @@ const Events = () => {
 
   return (
     <section ref={sectionRef} className="bg-white pb-6">
-      <div className="max-w-[1240px] mx-auto px-4">
+      <div className="max-w-[1280px] mx-auto px-4">
 
         {/* Section Header */}
         <div className={`${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
@@ -804,7 +804,7 @@ const Events = () => {
         ) : null}
 
         {/* CTA Section */}
-        <div className={`max-w-[1240px] mx-auto px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
+        <div className={`max-w-[1280px] mx-auto px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-4 items-center">
 
             {/* Text Content */}

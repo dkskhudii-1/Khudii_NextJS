@@ -241,14 +241,14 @@ export default function Sidebar({ mobileOpen = false, onClose = () => { } }) {
             <span className="block text-[10px] text-blue-100/70">My profile</span>
           </span>
         </Link>
-        <button
+        {/* <button
           type="button"
           onClick={logout}
           className="cursor-pointer mt-2 flex w-full items-center gap-3 rounded-xl bg-[#e7001e] px-3 py-2.5 text-left text-xs font-semibold text-white transition hover:bg-[#e7001e]/70"
         >
           <LogOut size={17} />
           Sign out
-        </button>
+        </button> */}
       </div>
     </aside>
   );

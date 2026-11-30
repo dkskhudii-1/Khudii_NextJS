@@ -1,6 +1,6 @@
 import {generateKhudiiContentMetadata, getPublicStoryBySlug} from '@/server/seo-intelligence';
 import {resolveRedirect} from '@/server/site-diagnostics';
-import {redirect,permanentRedirect} from 'next/navigation';
+import {notFound,redirect,permanentRedirect} from 'next/navigation';
 import ClientPage from './page.client';
 import {plainText} from '@/lib/seo';
 import PublicSeoJsonLd from '@/components/PublicSeoJsonLd';
@@ -16,6 +16,7 @@ export default async function Page({params}){
   if(r){if(r.status===308)permanentRedirect(r.target);redirect(r.target);}
   
   const story = await getPublicStoryBySlug(slug);
+  if(!story)notFound();
 
   return (
     <>

@@ -8,7 +8,7 @@
 }
 .pad {
   
-    width: 1240px;
+    width: 1280px;
   border-radius: 20px;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -203,7 +203,7 @@
 }
 
 .pad {
-  width: 1240px;
+  width: 1280px;
   max-width: 100%;
   border-radius: 20px;
   display: grid;
@@ -411,7 +411,7 @@
 }
 
 .pad {
-  width: 1240px;
+  width: 1280px;
   max-width: 100%;
   border-radius: 20px;
   display: grid;

@@ -56,7 +56,7 @@
 
 
 //       <div>
-//       <div className="max-w-[1240px] mx-auto px-4 flex flex-wrap justify-center items-center gap-2 sm:gap-2 md:gap-4 pb-8">
+//       <div className="max-w-[1280px] mx-auto px-4 flex flex-wrap justify-center items-center gap-2 sm:gap-2 md:gap-4 pb-8">
 //         {arr.map((ele, index) => (
 //           <div onClick={()=>{nav(`/${ele.slug}`)}}
 //             key={index}
@@ -177,7 +177,7 @@ const Partners = () => {
 
       {/* Partners Grid */}
       {!loading && arr.length > 0 && (
-        <div className="max-w-[1240px] mx-auto px-4">
+        <div className="max-w-[1280px] mx-auto px-4">
           <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-2 md:gap-4 pb-8">
             {arr.map((ele, index) => (
               <div

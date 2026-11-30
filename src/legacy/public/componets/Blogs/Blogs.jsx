@@ -63,7 +63,7 @@
 
 
 //     <div className="w-full">
-//   <div className="max-w-[1240px] w-full mx-auto">
+//   <div className="max-w-[1280px] w-full mx-auto">
 
 //     <div className="text-center">
 //       {location.pathname !== '/blogs' && (
@@ -214,7 +214,7 @@ const Blog = ({
 
 
     <div className="w-full">
-      <div className="max-w-[1240px] w-full mx-auto">
+      <div className="max-w-[1280px] w-full mx-auto">
 
         {/* Header Section with optional Title and Action Button */}
         {(showTitle !== false && (heading || (heading === undefined && location.pathname !== '/blogs'))) || (showButton !== false && Boolean(buttonText)) ? (

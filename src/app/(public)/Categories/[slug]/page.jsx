@@ -1,7 +1,7 @@
 import CategoryDetailRoute from '@/components/CategoryDetailRoute';
 import {generateKhudiiContentMetadata, getPublicCategoryBySlug} from '@/server/seo-intelligence';
 import {resolveRedirect} from '@/server/site-diagnostics';
-import {redirect,permanentRedirect} from 'next/navigation';
+import {notFound,redirect,permanentRedirect} from 'next/navigation';
 import PublicSeoJsonLd from '@/components/PublicSeoJsonLd';
 
 export const dynamic='force-dynamic';
@@ -15,6 +15,7 @@ export default async function Page({params}){
   if(found){if(found.status===308)permanentRedirect(found.target);redirect(found.target);}
   
   const category = await getPublicCategoryBySlug(slug);
+  if(!category)notFound();
   const name = category?.name || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
   return (

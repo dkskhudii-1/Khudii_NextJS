@@ -28,7 +28,7 @@
 
 // return (
 //     <section className="bg-[#f8fafc]">
-//       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+//       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
 //         <div className="flex flex-wrap items-center">
 
 //   <div className={`${styles.org_sec_left} flex-shrink-0 invisible`}>
@@ -179,7 +179,7 @@ function OrganizationsSection() {
 
   return (
     <section className="bg-[#f8fafc]" aria-label="Organizations section">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         {/* Header Section with improved accessibility */}
         <div className="flex flex-wrap items-center">
           {/* Left spacer - hidden but maintains layout */}

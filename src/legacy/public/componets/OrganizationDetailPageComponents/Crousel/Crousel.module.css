@@ -10,7 +10,7 @@
 
 /* Slider */
 .slider-container {
-  /* width: 1240px; */
+  /* width: 1280px; */
   display: flex;
   gap: 15px;
   margin-bottom: 1rem;
@@ -100,7 +100,7 @@ align-items: start;
 /* padding: 0 30px; */
 justify-content:center;
 gap: 30px;
-/* width: 1240px; */
+/* width: 1280px; */
 margin: auto;
 }
 .org-container h2 {

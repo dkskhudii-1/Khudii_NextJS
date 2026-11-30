@@ -9,9 +9,6 @@ export async function generateMetadata() {
   const description = formatSeoDescription(settings.meta_description, "Pakistan's digital platform for welfare organizations");
   return {
     metadataBase: new URL(site),
-    alternates: {
-      canonical: './',
-    },
     title: { default: title, template: '%s' },
     description,
     keywords: settings.meta_keywords || 'khudii, pakistan, welfare, charity, community support',
