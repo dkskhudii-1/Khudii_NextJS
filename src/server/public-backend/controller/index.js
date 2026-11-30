@@ -9,7 +9,7 @@ const getAllorganization = (req,res) => {
     LEFT JOIN item_images img ON i.id = img.item_id
     LEFT JOIN khudii_content_order ord ON ord.entity_type='organizations' AND ord.entity_id=i.id
     WHERE i.deletestatus = 0 AND i.status = 1 AND i.deleted_at IS NULL
-    GROUP BY i.id,ord.sort_order ORDER BY CASE WHEN ord.sort_order IS NULL THEN 1 ELSE 0 END, ord.sort_order ASC, i.id DESC
+    GROUP BY i.id,ord.sort_order ORDER BY CASE WHEN ord.sort_order IS NULL THEN 0 ELSE 1 END, ord.sort_order ASC, i.id DESC
   `;
 
   const legacySql = `
@@ -1019,9 +1019,28 @@ const obj={
 
 export const itemByCategory = (req, res) => {
   const { name } = req.params;
-  
-  // Use JSON_CONTAINS to search within the JSON array
-  db.query('SELECT * FROM items WHERE JSON_CONTAINS(category, ?) AND status=1 AND COALESCE(deletestatus,0)=0 AND deleted_at IS NULL', [JSON.stringify(name)], (err, result) => {
+  const target = JSON.stringify(name);
+  const orderedSql = `
+    SELECT i.*
+    FROM items i
+    LEFT JOIN khudii_content_order ord ON ord.entity_type = 'organizations' AND ord.entity_id = i.id
+    WHERE JSON_CONTAINS(i.category, ?) AND i.status = 1 AND COALESCE(i.deletestatus, 0) = 0 AND i.deleted_at IS NULL
+    ORDER BY CASE WHEN ord.sort_order IS NULL THEN 0 ELSE 1 END, ord.sort_order ASC, i.id DESC
+  `;
+  const fallbackSql =
+    'SELECT * FROM items WHERE JSON_CONTAINS(category, ?) AND status=1 AND COALESCE(deletestatus,0)=0 AND deleted_at IS NULL ORDER BY id DESC';
+
+  db.query(orderedSql, [target], (err, result) => {
+    if (err?.code === 'ER_NO_SUCH_TABLE') {
+      return db.query(fallbackSql, [target], (fallbackErr, fallbackResult) => {
+        if (fallbackErr) {
+          console.error("Database Error:", fallbackErr);
+          res.status(500).json({ error: "Database Error" });
+          return;
+        }
+        res.status(200).json(DtoArr(fallbackResult));
+      });
+    }
     if (err) {
       console.error("Database Error:", err);
       res.status(500).json({ error: "Database Error" });
@@ -1279,7 +1298,7 @@ export const getAllTestimonials = (req, res) => {
 
 // Get all events
 export const getAllEvents = (req, res) => {
-  const query = 'SELECT * FROM events ORDER BY created_at DESC';
+  const query = 'SELECT * FROM events ORDER BY created_at DESC, id DESC';
   
   db.query(query, (err, results) => {
     if (err) {
@@ -1299,7 +1318,7 @@ export const getAllEvents = (req, res) => {
 
 //sector
 export const getAllSectors = (req, res) => {
-  const query = 'SELECT * FROM sectors ORDER BY id ASC';
+  const query = 'SELECT * FROM sectors ORDER BY id DESC';
   db.query(query, (err, results) => {
     if (err) {
       console.error('❌ Error fetching sectors:', err.message);
