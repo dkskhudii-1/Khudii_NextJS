@@ -1,5 +1,5 @@
 import {generateKhudiiContentMetadata, getPublicStoryBySlug} from '@/server/seo-intelligence';
-import {resolveRedirect} from '@/server/site-diagnostics';
+import {resolveRedirect, recordServer404} from '@/server/site-diagnostics';
 import {notFound,redirect,permanentRedirect} from 'next/navigation';
 import ClientPage from './page.client';
 import {plainText} from '@/lib/seo';
@@ -13,10 +13,10 @@ export async function generateMetadata({params}){
 export default async function Page({params}){
   const {slug}=await params;
   const r=await resolveRedirect('/success-stories/'+slug);
-  if(r){if(r.status===308)permanentRedirect(r.target);redirect(r.target);}
+  if(r){if(r.status===308||r.status===301)permanentRedirect(r.target);redirect(r.target);}
   
   const story = await getPublicStoryBySlug(slug);
-  if(!story)notFound();
+  if(!story){await recordServer404('/success-stories/'+slug);notFound();}
 
   return (
     <>
@@ -41,7 +41,7 @@ export default async function Page({params}){
           </p>
         </section>
       )}
-      <ClientPage />
+      <ClientPage initialData={story} />
     </>
   );
 }

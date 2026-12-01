@@ -3,6 +3,9 @@ const nextConfig = {
   reactStrictMode: false,
   poweredByHeader: false,
   compress: true,
+  // Ensure metadata (title, description, canonical, robots, alternates) renders in <head>
+  // for all crawlers and HTML-only bots instead of streaming into <body>.
+  htmlLimitedBots: /.*/,
   serverExternalPackages: ['basic-ftp', 'bcrypt', 'mysql2', 'nodemailer'],
   images: {
     unoptimized: true,

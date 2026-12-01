@@ -350,5 +350,14 @@ export const SEO_PAGE_CONTENT = {
       "Engage with fellow philanthropists, ask questions, and share verified welfare appeals with your family, friends, and colleagues worldwide.",
       "Follow our verified handles on Facebook, Instagram, LinkedIn, YouTube, and X (Twitter) to help spread hope and humanitarian action across Pakistan."
     ]
+  },
+  'organization-registration': {
+    h1: "Organization Registration | Register Your Welfare Organization on Khudii",
+    h2: "Partner With Pakistan's Verified Digital Charity & NGO Network",
+    paragraphs: [
+      "Submit your non-profit or welfare organization for independent verification and public listing on Khudii. Registered charities gain visibility among donors, corporate CSR partners, and grassroots volunteers across Pakistan.",
+      "Provide your organization details, contact person information, year established, impact metrics, official logo, and supporting registration documents for administrative review.",
+      "Once verified, your organization profile connects directly with supporters seeking authentic healthcare, education, orphan care, disability support, and humanitarian relief initiatives."
+    ]
   }
 };

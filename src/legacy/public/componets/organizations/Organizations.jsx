@@ -270,7 +270,7 @@ function OrganizationsSection() {
                 <div className="p-5 sm:p-6">
                   <h3
                     id={`org-title-${org.id || idx}`}
-                    className="h-[50px] text-lg sm:text-xl font-semibold text-[#02236E] mb-2 transition-colors line-clamp-2"
+                    className="max-h-[60px] text-lg sm:text-xl font-semibold text-[#02236E] mb-2 transition-colors line-clamp-2"
                   >
                     {org.name}
                   </h3>
@@ -279,7 +279,7 @@ function OrganizationsSection() {
                     {org.description
                       ? org.description
                         .replace(/<[^>]*>/g, '')
-                        .substring(0, 120) + (org.description.length > 120 ? '...' : '')
+                        .substring(0, 140) + (org.description.length > 140 ? '...' : '')
                       : 'Empowering communities through sustainable initiatives.'}
                   </p>
 

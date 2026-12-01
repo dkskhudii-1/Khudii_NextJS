@@ -2,7 +2,7 @@ import { notFound, redirect, permanentRedirect } from 'next/navigation';
 import { publicPageSeo } from '@/server/seo-intelligence';
 import { getPublicSeoDefaults } from '@/server/public-seo-defaults';
 import { getPublishedPodcastBySlug } from '@/server/podcast-controller';
-import { resolveRedirect } from '@/server/site-diagnostics';
+import { resolveRedirect, recordServer404 } from '@/server/site-diagnostics';
 import PodcastEpisodeCards from '@/components/podcast/PodcastEpisodeCards';
 import CmsPageLayout from '@/components/CmsPageLayout';
 import PageHeader from '@/legacy/public/componets/PageHeader/PageHeader';
@@ -49,8 +49,8 @@ export async function generateMetadata({params}){
 export default async function PodcastEpisodePage({params}){
   const {slug}=await params;
   const r=await resolveRedirect('/podcast/'+slug);
-  if(r){if(r.status===308)permanentRedirect(r.target);redirect(r.target);}
-  const episode=await getEpisode(params);if(!episode)notFound();
+  if(r){if(r.status===308||r.status===301)permanentRedirect(r.target);redirect(r.target);}
+  const episode=await getEpisode(params);if(!episode){await recordServer404('/podcast/'+slug);notFound();}
   const desc = plainText(episode.description || episode.seo_description || episode.title);
   return (
     <CmsPageLayout slug="/podcast/[slug]">

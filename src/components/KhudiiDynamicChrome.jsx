@@ -24,6 +24,7 @@ const CANONICAL_HEADER_NAV = [
   {
     id: 'nav-media',
     label: 'Media',
+    link_type: 'group',
     children: [
       { id: 'nav-media-success', label: 'Success Stories', href: '/success-stories' },
       { id: 'nav-media-social', label: 'Social Media', href: '/social-media' },
@@ -36,6 +37,7 @@ const CANONICAL_HEADER_NAV = [
   {
     id: 'nav-join',
     label: 'Join Us',
+    link_type: 'group',
     children: [
       { id: 'nav-join-volunteer', label: 'Volunteer', href: '/volunteer' },
       { id: 'nav-join-jobs', label: 'Jobs', href: '/jobs' },
@@ -72,8 +74,8 @@ const CANONICAL_PATH_MAP = {
   'golden people': '/golden-people',
   contact: '/contact',
   'contact us': '/contact',
-  blogs: '/blog',
-  blog: '/blog',
+  blogs: '/blogs',
+  blog: '/blogs',
   faqs: '/faqs',
   faq: '/faqs',
   testimonials: '/testimonials',
@@ -96,12 +98,13 @@ const CANONICAL_PATH_MAP = {
 };
 
 function resolveLinkHref(item) {
-  if (!item) return '#';
+  if (!item || item.link_type === 'group') return null;
   const target = item.href || item.url || item.page_path || '';
   if (target && target !== '#') {
     if (/^(https?:|\/\/|mailto:|tel:|#)/i.test(target)) return target;
     return target.startsWith('/') ? target : `/${target}`;
   }
+  if (Array.isArray(item.children) && item.children.length > 0) return null;
   const labelKey = String(item.label || item.name || '').trim().toLowerCase();
   if (CANONICAL_PATH_MAP[labelKey]) return CANONICAL_PATH_MAP[labelKey];
   if (labelKey) return `/${labelKey.replace(/[^a-z0-9]+/g, '-')}`;
@@ -180,7 +183,7 @@ function HeaderNavItem({ item, depth = 0, close = () => { } }) {
             {children.map((c) => (
               <Link
                 key={c.id || c.href}
-                href={resolveLinkHref(c)}
+                href={resolveLinkHref(c) || '#'}
                 target={c.open_new_tab ? '_blank' : undefined}
                 rel={c.open_new_tab ? 'noopener noreferrer' : undefined}
                 onClick={() => {
@@ -494,7 +497,7 @@ export function DynamicHeader() {
                       {item.children.map((c) => (
                         <Link
                           key={c.id || c.href}
-                          href={resolveLinkHref(c)}
+                          href={resolveLinkHref(c) || '#'}
                           onClick={() => setOpen(false)}
                           className="block py-1 text-sm font-medium text-slate-700 hover:text-[#ed0026]"
                         >
@@ -505,7 +508,7 @@ export function DynamicHeader() {
                   </div>
                 ) : (
                   <Link
-                    href={resolveLinkHref(item)}
+                    href={resolveLinkHref(item) || '#'}
                     onClick={() => setOpen(false)}
                     className="block px-2 py-1 text-sm font-semibold text-[#02236E] hover:text-[#ed0026]"
                   >
@@ -580,7 +583,7 @@ export function DynamicFooter() {
             catGroup.children.map((c) => ({
               id: c.id,
               name: c.label,
-              href: resolveLinkHref(c),
+              href: resolveLinkHref(c) || '#',
             }))
           );
         } else if (Array.isArray(c.data) && c.data.length > 0) {
@@ -588,7 +591,7 @@ export function DynamicFooter() {
             c.data.slice(0, 8).map((cat) => ({
               id: cat.id || cat.slug,
               name: cat.name,
-              href: `/${cat.slug || cat.name?.toLowerCase().replace(/\s+/g, '-')}`,
+              href: `/categories/${cat.slug || cat.name?.toLowerCase().replace(/\s+/g, '-')}`,
             }))
           );
         }
@@ -596,7 +599,7 @@ export function DynamicFooter() {
           .filter((i) => i.id !== catGroup?.id && i.parent_id !== catGroup?.id)
           .map((item) => ({
             ...item,
-            href: resolveLinkHref(item),
+            href: resolveLinkHref(item) || '#',
           }));
         if (filteredLinks.length > 0) {
           setLinks(filteredLinks);
@@ -606,7 +609,7 @@ export function DynamicFooter() {
           c.data.slice(0, 8).map((cat) => ({
             id: cat.id || cat.slug,
             name: cat.name,
-            href: `/${cat.slug || cat.name?.toLowerCase().replace(/\s+/g, '-')}`,
+            href: `/categories/${cat.slug || cat.name?.toLowerCase().replace(/\s+/g, '-')}`,
           }))
         );
       }

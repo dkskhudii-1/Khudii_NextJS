@@ -1,5 +1,5 @@
 import {generateKhudiiContentMetadata, getPublicBlogBySlug} from '@/server/seo-intelligence';
-import {resolveRedirect} from '@/server/site-diagnostics';
+import {resolveRedirect, recordServer404} from '@/server/site-diagnostics';
 import {notFound,redirect,permanentRedirect} from 'next/navigation';
 import BlogDetailRoute from '@/components/BlogDetailRoute';
 import {plainText} from '@/lib/seo';
@@ -12,11 +12,11 @@ export async function generateMetadata({params}){
 }
 export default async function Page({params}){
   const {slug}=await params;
-  const r=await resolveRedirect('/Blog/'+slug);
-  if(r){if(r.status===308)permanentRedirect(r.target);redirect(r.target);}
+  const r=await resolveRedirect('/blog/'+slug) || await resolveRedirect('/Blog/'+slug);
+  if(r){if(r.status===308||r.status===301)permanentRedirect(r.target);redirect(r.target);}
   
   const blog = await getPublicBlogBySlug(slug);
-  if(!blog)notFound();
+  if(!blog){await recordServer404('/blog/'+slug);notFound();}
 
   return (
     <>
@@ -35,6 +35,7 @@ export default async function Page({params}){
       )}
       {blog && (
         <section className="sr-only" aria-label="Blog Article Summary">
+          <h1>{blog.Name}</h1>
           <h2>{blog.Name} — {blog.subheading || 'Welfare Article Overview'}</h2>
           <p>{plainText(blog.INTRO || blog.description)}</p>
           <p>

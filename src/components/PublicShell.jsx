@@ -148,7 +148,7 @@ export default function PublicShell({ children }) {
               />
               <KhudiiAnalyticsTracker surface="frontend" />
             </Suspense>
-            <Suspense fallback={<LoadingFallback />}>{children}</Suspense>
+            {children}
           </main>
           <DynamicFooter />
           <PublicFormPreferences />

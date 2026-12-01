@@ -5,7 +5,7 @@ import {requireLegacyRole} from './cms-v2/security.js';
 import {adminCmsV2Routes} from './cms-v2/routes.js';
 import { listFormsInbox, updateFormInboxState, listFormEmailLogs, getFormInboxDetail, deleteFormSubmission, getFormsTimeline } from './form-management.js';
 import {listSeoIntelligence,updateSeoEntity,getSeoAuditHistory,captureSeoAuditSnapshot,getEntitySeo,saveEntitySeo,generateEntitySeo} from './seo-intelligence.js';
-import {getBackendLogs,exportBackendLogs,writeBackendTestLog,clearBackendLogs,listRedirects,createRedirect,updateRedirect,deleteRedirect} from './site-diagnostics.js';
+import {getBackendLogs,exportBackendLogs,writeBackendTestLog,clearBackendLogs,listRedirects,createRedirect,updateRedirect,toggleRedirect,deleteRedirect,update404Status,delete404Log,resetTrafficCounters} from './site-diagnostics.js';
 import { reorderAdminCollection } from './admin-backend/controllers/reorder.js';
 import {listOrderedOrganizations,reorderOrganizations,setOrganizationVisibility,duplicateOrganization} from './admin-backend/controllers/organizationManagement.js';
 import {listManageableBlogs,publishBlog,reorderBlogs,duplicateBlog} from './admin-backend/controllers/blogManagement.js';
@@ -186,6 +186,10 @@ export const routes = [
   protectedRoute('GET','/admin/backend-logs/export',exportBackendLogs),
   protectedRoute('GET','/admin/redirects',listRedirects),
   protectedRoute('POST','/admin/redirects',createRedirect),
+  protectedRoute('POST','/admin/redirects/reset-counters',resetTrafficCounters),
+  protectedRoute('PATCH','/admin/redirects/404/:id',update404Status),
+  protectedRoute('DELETE','/admin/redirects/404/:id',delete404Log),
+  protectedRoute('PATCH','/admin/redirects/:id/toggle',toggleRedirect),
   protectedRoute('PUT','/admin/redirects/:id',updateRedirect),
   protectedRoute('DELETE','/admin/redirects/:id',deleteRedirect),
   protectedRoute('GET','/admin/cms/page',cmsGetPage),

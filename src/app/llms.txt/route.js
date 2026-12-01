@@ -93,7 +93,7 @@ export async function GET() {
   if (blogs.length > 0) {
     lines.push(`## Recent Articles & Research`);
     for (const b of blogs) {
-      lines.push(`- [${b.title}](${siteOrigin}/Blog/${b.slug})`);
+      lines.push(`- [${b.title}](${siteOrigin}/blog/${b.slug})`);
     }
     lines.push(``);
   }
