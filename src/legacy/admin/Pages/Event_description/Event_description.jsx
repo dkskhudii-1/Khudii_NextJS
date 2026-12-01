@@ -293,7 +293,7 @@ const EventAdmin = () => {
           </div>
 
           <div className="form-actions">
-            <button type="submit" disabled={saving || loading} className="bg-[#02236E] btn hover:bg-[#1d4ed8] text-white">
+            <button type="submit" disabled={saving || loading} className="bg-[#02236E] btn hover:bg-[#02236e] text-white">
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
 

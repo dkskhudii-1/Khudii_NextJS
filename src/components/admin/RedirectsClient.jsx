@@ -605,8 +605,8 @@ export default function RedirectsClient({ initialTab = '404' }) {
         )}
 
         {/* ── Visual Metric Breakdown & Spline Area Graph + Quick Stat Highlights ── */}
-        <div className="mt-6 grid grid-cols-1 items-center gap-6 border-t border-slate-100 pt-6 lg:grid-cols-12">
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-200/70 bg-[#f8faff] p-4 lg:col-span-5">
+        <div className="mt-6 items-center gap-6 border-t border-slate-100 pt-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200/70 bg-[#f8faff] p-4 mb-4 lg:col-span-5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Route Breakdown &amp; Health Trajectory

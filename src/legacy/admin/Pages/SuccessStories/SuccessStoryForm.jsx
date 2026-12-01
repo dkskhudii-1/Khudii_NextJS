@@ -314,7 +314,7 @@ const SuccessStoryForm = ({ story, onSubmit, onCancel }) => {
           <button
             type="submit"
             disabled={loading}
-            className="btn min-h-10 bg-[#02236E] px-5 py-3 hover:bg-[#1d4ed8] text-white rounded-xl"
+            className="btn min-h-10 bg-[#02236E] px-5 py-3 hover:bg-[#02236e] text-white rounded-xl"
           >
             {loading && (
               <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
