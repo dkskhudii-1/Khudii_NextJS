@@ -262,8 +262,7 @@ export function DynamicHeader() {
 
   useEffect(() => {
     if (query.trim().length < 2) {
-      setResults([]);
-      return;
+      return undefined;
     }
     const controller = new AbortController();
     const timer = setTimeout(async () => {
@@ -291,8 +290,9 @@ export function DynamicHeader() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white shadow-xs" role="banner">
       <div className="mx-auto flex h-[82px] max-w-[1460px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" aria-label="Khudii home" className="shrink-0">
-          <img src={logo} alt="Khudii" className="h-12 w-auto max-w-[170px] object-contain" />
+        <Link href="/" aria-label="Khudii home" className="shrink-0 inline-flex items-center">
+          <img src={logo} alt="Khudii" width={170} height={48} className="h-12 w-auto max-w-[170px] object-contain" />
+          <span className="sr-only">Khudii Home</span>
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -330,7 +330,11 @@ export function DynamicHeader() {
                 type="search"
                 aria-label="Search across Khudii"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setQuery(next);
+                  if (next.trim().length < 2) setResults([]);
+                }}
                 placeholder={headerConfig.search_placeholder || 'Search Organization'}
                 className="w-full bg-transparent text-sm text-[#02236E] placeholder:text-slate-500 outline-none"
               />
@@ -459,7 +463,11 @@ export function DynamicHeader() {
                 type="search"
                 aria-label="Search organizations mobile"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setQuery(next);
+                  if (next.trim().length < 2) setResults([]);
+                }}
                 placeholder={headerConfig.search_placeholder || 'Search Organization'}
                 className="w-full bg-transparent text-sm text-[#02236E] placeholder:text-slate-500 outline-none"
               />
@@ -690,12 +698,12 @@ export function DynamicFooter() {
                   className="inline-flex items-center gap-2.5 sm:gap-3 transition-colors hover:text-[#ed0026]"
                 >
                   <MapPin size={15} className="shrink-0 text-[#ed0026] sm:h-4 sm:w-4" />
-                  <span>{footer.locationinfo || 'Lahore, Pakistan'}</span>
+                  <address className="not-italic inline">{footer.locationinfo || 'Lahore, Pakistan'}</address>
                 </a>
               ) : (
                 <div className="inline-flex items-center gap-2.5 sm:gap-3">
                   <MapPin size={15} className="shrink-0 text-[#ed0026] sm:h-4 sm:w-4" />
-                  <span>{footer.locationinfo || 'Lahore, Pakistan'}</span>
+                  <address className="not-italic inline">{footer.locationinfo || 'Lahore, Pakistan'}</address>
                 </div>
               )}
             </li>
@@ -715,7 +723,7 @@ export function DynamicFooter() {
         <div className="grid grid-cols-2 gap-4 max-[480px]:gap-3 md:contents">
           {/* Column 2: LINKS with red concentric circle target icons */}
           <nav aria-label="Footer quick links">
-            <h3 className="flex text-base sm:text-lg font-semibold uppercase tracking-wider text-[#02236E]">LINKS</h3>
+            <h2 className="flex text-base sm:text-lg font-semibold uppercase tracking-wider text-[#02236E]">LINKS</h2>
             <div className="mt-1.5 mb-3 sm:mb-6 h-1 w-8 rounded-full bg-[#02236E]" />
             <ul className="space-y-2 sm:space-y-3.5">
               {links.map((item) => (
@@ -739,7 +747,7 @@ export function DynamicFooter() {
 
           {/* Column 3: CATEGORIES with red concentric circle target icons */}
           <nav aria-label="Footer categories">
-            <h3 className="text-base sm:text-lg font-semibold uppercase tracking-wider text-[#02236E]">CATEGORIES</h3>
+            <h2 className="text-base sm:text-lg font-semibold uppercase tracking-wider text-[#02236E]">CATEGORIES</h2>
             <div className="mt-1.5 mb-3 sm:mb-6 h-1 w-8 rounded-full bg-[#02236E]" />
             <ul className="space-y-2 sm:space-y-3.5">
               {categories.map((cat) => (

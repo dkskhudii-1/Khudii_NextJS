@@ -195,9 +195,9 @@ const Partners = () => {
                   <img
                     src={ele.partner_image}
                     alt={`${ele.name || `Partner ${index + 1}`} logo`}
-                    className={`w-full h-full object-contain transition-all duration-300 ${animatedIndices.has(index)
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 translate-y-5'
+                    className={`w-full h-full object-contain transition-all duration-300 opacity-100 ${animatedIndices.has(index)
+                        ? 'translate-y-0'
+                        : 'translate-y-2'
                       }`}
                     style={{
                       transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',

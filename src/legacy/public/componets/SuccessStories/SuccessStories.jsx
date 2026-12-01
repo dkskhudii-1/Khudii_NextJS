@@ -244,9 +244,7 @@ const SuccessStories = ({
         {(showTitle !== false && (heading || heading === undefined)) || (showButton !== false && (buttonText || buttonText === undefined)) ? (
           <div className="max-w-[1280px] w-full mx-auto relative px-4">
             <div className="flex items-center justify-between py-8">
-              <div className="flex-shrink-0 invisible hidden sm:block w-36" aria-hidden="true">
-                <span>spacer</span>
-              </div>
+              <div className="flex-shrink-0 hidden sm:block w-36" aria-hidden="true" />
 
               <div className="flex-1 text-center">
                 {showTitle !== false && (

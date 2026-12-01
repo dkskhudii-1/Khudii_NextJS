@@ -734,11 +734,11 @@ const Events = () => {
       <div className="max-w-[1280px] mx-auto px-4">
 
         {/* Section Header */}
-        <div className={`${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
+        <div className={`${isVisible ? 'animate-fade-in-up' : ''} transition-opacity duration-700`}>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#02236e] text-center pt-6 md:pt-8 lg:pt-10">
             News & Events
           </h2>
-          <p className="text-gray-600 text-lg md:text-xl max-w-4xl mx-auto text-center animate-slide-in-right pb-6 md:pb-8 lg:pb-10">
+          <p className="text-gray-600 text-lg md:text-xl max-w-4xl mx-auto text-center pb-6 md:pb-8 lg:pb-10">
             Watch highlights from our partner organizations and community events.
           </p>
         </div>
@@ -796,7 +796,7 @@ const Events = () => {
           <div className="max-w-[3/4] lg:col-span-1 order-1 lg:order-2 flex justify-center lg:mt-6">
             <img
               src={items.imagepath1}
-              alt="Community members receiving support from EHDI Foundation"
+              alt="Community welfare distribution supported by Edhi Foundation on Khudii"
               className="w-full max-w-[500px] h-auto duration-500"
               loading="lazy"
             />
@@ -804,7 +804,7 @@ const Events = () => {
         ) : null}
 
         {/* CTA Section */}
-        <div className={`max-w-[1280px] mx-auto px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'} transition-opacity duration-700`}>
+        <div className={`max-w-[1280px] mx-auto px-4 sm:px-2 ${isVisible ? 'animate-fade-in-up' : ''} transition-opacity duration-700`}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-4 items-center">
 
             {/* Text Content */}
@@ -845,7 +845,7 @@ const Events = () => {
               <div className="lg:col-span-1 order-1 lg:order-2 flex justify-center">
                 <img
                   src={items.imagepath2}
-                  alt="Community members receiving support from EHDI Foundation"
+                  alt="Grassroots humanitarian medical and humanitarian relief outreach showcase"
                   className="w-full max-w-[450px] h-auto rounded-xl shadow-md transform hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />

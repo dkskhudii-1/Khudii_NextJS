@@ -505,6 +505,17 @@ const carouselTarget = (value) => {
 
 const opensInNewTab = (value) => value === true || value === 1 || value === '1';
 
+const formatSlideAlt = (src, index) => {
+    if (src?.alt_text && String(src.alt_text).trim()) return `${String(src.alt_text).trim()} (Slide ${index + 1})`;
+    if (src?.title && String(src.title).trim()) return `${String(src.title).trim()} banner ${index + 1}`;
+    const raw = String(src?.description || '').replace(/^\/+|\/+$/g, '').trim();
+    if (raw) {
+        const readable = raw.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+        return `${readable} — Khudii campaign highlight ${index + 1}`;
+    }
+    return `Khudii Pakistan digital welfare campaign banner ${index + 1}`;
+};
+
 const Crousel = () => {
     const [hero, sethero] = useState([
         { image_path: '/1-taryaq-flood-2025-monthly-theme-khudii.webp' },
@@ -652,13 +663,13 @@ const Crousel = () => {
                             >
                                 <img
                                     src={src.image_path}
-                                    alt={src.description || `Slide ${i + 1}`}
+                                    alt={formatSlideAlt(src, i)}
                                     className={styles.slide}
                                     fetchPriority={i === 0 ? "high" : "low"}
                                     decoding={i === 0 ? "sync" : "async"}
-                                    loading={i === 0 ? "eager" : "lazy"}
-                                    width={isMobile ? "600" : "1200"}
-                                    height={isMobile ? "400" : "600"}
+                                    loading="eager"
+                                    width={isMobile ? "600" : "1920"}
+                                    height={isMobile ? "400" : "350"}
                                     style={{
                                         width: '100%',
                                         height: '100%',

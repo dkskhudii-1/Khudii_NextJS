@@ -161,13 +161,13 @@ export default function Sidebar({ mobileOpen = false, onClose = () => { } }) {
 
       <div className="px-4 pt-5">
         <div className="relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-200" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#02236E]" />
           <input
             aria-label="Search admin pages"
             type="search"
             value={filter ?? ''}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder="Search menu..."
+            placeholder="Search"
             className="kh-menu-search w-full rounded-xl border border-white/15 bg-white/10 py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-blue-100/70 focus:outline-none focus:ring-2 focus:ring-white/30"
           />
         </div>

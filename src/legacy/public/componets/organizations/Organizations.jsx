@@ -182,12 +182,8 @@ function OrganizationsSection() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         {/* Header Section with improved accessibility */}
         <div className="flex flex-wrap items-center">
-          {/* Left spacer - hidden but maintains layout */}
-          <div className={`${styles.org_sec_left} flex-shrink-0 invisible`} aria-hidden="true">
-            <span className="inline-block font-semibold text-[#E3001C]">
-              Explore Organizations
-            </span>
-          </div>
+          {/* Left spacer maintains balanced centering without hidden text */}
+          <div className={`${styles.org_sec_left} flex-shrink-0`} aria-hidden="true" />
 
           {/* Centered heading */}
           <div className="flex-1 text-center">
@@ -203,7 +199,7 @@ function OrganizationsSection() {
           <div className={styles.exp_org_btn}>
             <Link
               to="/organizations/"
-              className="inline-flex items-center font-medium group bg-[#02236E] px-3 py-1.5 rounded-xl text-white hover:text-[#02236E] hover:bg-blue-100"
+              className="inline-flex items-center font-medium group bg-[#02236E] px-4 py-2 rounded-xl text-white hover:bg-blue-900 transition-colors text-xs shrink-0 no-underline shadow-xs"
               aria-label="Explore all organizations"
             >
               Explore Organizations
