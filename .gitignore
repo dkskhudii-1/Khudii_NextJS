@@ -85,7 +85,6 @@ yarn-error.log*
 # Scripts and Tests
 # ==========================================
 /scripts/*
-!/scripts/check-vercel-deployment.mjs
 /tests/
 
 # ==========================================
