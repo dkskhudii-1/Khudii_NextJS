@@ -130,7 +130,7 @@ const Vision = () => {
     <section aria-labelledby="vision-heading" className="pt-6 pb-8 px-5">
       <div className="max-w-[1280px] mx-auto">
 
-        {/* SECTION HEADING (hidden but accessible) */}
+        {/* HEADING (hidden but accessible) */}
         <h2 id="vision-heading" className="sr-only">
           Vision, Mission and Goals
         </h2>
